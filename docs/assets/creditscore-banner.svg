@@ -38,10 +38,10 @@
   <path d="M107 77a13 13 0 1 0 0 24" stroke="#26344B" stroke-width="5" stroke-linecap="round"/>
   <circle cx="111" cy="88" r="3" fill="#26344B"/>
 
-  <text x="76" y="160" fill="#624D9D" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2.2">FINANCIAL INCLUSION  /  ACADEMIC PROTOTYPE</text>
+  <text x="76" y="160" fill="#624D9D" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2.2">FINANCIAL READINESS  /  YOUR NEXT STEP</text>
   <text x="72" y="222" fill="#26344B" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="750" letter-spacing="-2">CreditScore<tspan fill="#287FBF">-AI</tspan></text>
   <text x="76" y="262" fill="#3E4B61" font-family="Segoe UI, Arial, sans-serif" font-size="21">A clearer view of financial readiness.</text>
-  <text x="76" y="294" fill="#617087" font-family="Segoe UI, Arial, sans-serif" font-size="14">Alternative indicators. Transparent estimates. Practical guidance.</text>
+  <text x="76" y="294" fill="#617087" font-family="Segoe UI, Arial, sans-serif" font-size="14">Understand your finances. Discover practical next steps.</text>
 
   <rect x="76" y="320" width="120" height="28" rx="14" fill="#F0ECFF" stroke="#D8CEF8"/>
   <text x="94" y="338" fill="#5B4496" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">REACT + VITE</text>
@@ -70,6 +70,6 @@
     <rect x="965" y="238" width="90" height="6" rx="3" fill="#B8A7FF"/>
     <path d="M799 269H1075" stroke="#E4EAF2"/>
     <circle cx="805" cy="287" r="4" fill="#55D6A5"/>
-    <text x="816" y="291" fill="#64728A" font-family="Segoe UI, Arial, sans-serif" font-size="10">Explainable prototype assessment</text>
+    <text x="816" y="291" fill="#64728A" font-family="Segoe UI, Arial, sans-serif" font-size="10">Clear financial readiness insights</text>
   </g>
 </svg>

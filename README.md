@@ -3,11 +3,17 @@
 </p>
 
 <p align="center">
-  An educational fintech prototype for understanding financial readiness beyond traditional credit history.
+  Understand your finances, see your strengths, and find your next step.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Status-Educational%20prototype-9a82ff?style=flat-square" alt="Educational prototype" />
+  <a href="https://creditscore-ai-frontend.onrender.com"><strong>Open the live website</strong></a>
+  &nbsp; | &nbsp;
+  <a href="#how-it-works">See how it works</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Focus-Financial%20readiness-9a82ff?style=flat-square" alt="Financial readiness" />
   <img src="https://img.shields.io/badge/Frontend-React%20%2B%20Vite-67b7ff?style=flat-square&logo=react&logoColor=white" alt="React and Vite" />
   <img src="https://img.shields.io/badge/Backend-FastAPI-55d6a5?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
   <img src="https://img.shields.io/badge/Language-Hindi%20%2B%20English-b8a7ff?style=flat-square" alt="Hindi and English" />
@@ -16,27 +22,43 @@
 <p align="center">
   <a href="#overview">Overview</a> &bull;
   <a href="#features">Features</a> &bull;
+  <a href="#how-it-works">How it works</a> &bull;
   <a href="#architecture">Architecture</a> &bull;
   <a href="#run-locally">Run locally</a> &bull;
   <a href="#deployment">Deployment</a>
 </p>
 
-> **Important:** This is an educational estimate, not a CIBIL score, lending decision, or guarantee of loan approval. Do not use real financial or identity documents with the free demo deployment.
+> **Important:** This readiness estimate is for information only. It is not an official credit score, loan offer, or lending decision. Do not use real financial or identity documents with the free demo deployment.
 
 ## Overview
 
-CreditScore-AI turns a user's income, savings, expenses, and obligations into a transparent **0-1000 financial-readiness estimate**. It is designed to demonstrate how alternative indicators can be explained clearly, including for people with limited traditional credit history.
-
-The running assessment uses a documented heuristic (`heuristic-v1.0`). The optional Random Forest scripts are a separate experiment using synthetic data; they are not used to produce the runtime score.
+CreditScore-AI brings income, savings, spending, employment, and obligations into one clear financial-readiness view. Get a transparent **0-1000 estimate**, understand the factors behind it, and explore practical ways to plan your next steps.
 
 ## Features
 
-| Financial insight | Product experience |
+| Explore | What you can do |
 | --- | --- |
-| Explainable readiness estimate with positive factors and improvement areas | Hindi and English interface |
-| Financial profile, consent, assessment history, and PDF report | Borrower dashboard and role-protected admin view |
-| EMI and indicative loan-readiness calculations | FastAPI REST API with JWT authentication |
-| Optional synthetic-data model experiment | SQLite for local use; PostgreSQL-compatible deployment |
+| **Personal financial profile** | Record income, employment, expenses, savings, existing EMIs, obligations, and requested-loan details. |
+| **Explainable readiness report** | Review your 0-1000 estimate, category, repayment-risk indicator, positive factors, and areas to improve. |
+| **Loan planning tools** | Explore indicative loan-readiness information and estimate monthly EMI, interest, and total repayment. |
+| **Dashboard and history** | Revisit saved assessments and see your latest profile summary. |
+| **Downloadable report** | Save a PDF summary of your assessment. |
+| **Hindi and English** | Switch the interface language to follow the experience in either language. |
+| **Account-based access** | Sign in to your borrower dashboard; a separate role-protected admin view shows platform summaries. |
+| **Optional supporting documents** | Attach PDF, JPG, or PNG files to a profile. On the free demo, use test files only: uploaded files may be lost. |
+
+## How it works
+
+| Step | Your journey |
+| --- | --- |
+| **01 - Create your account** | Register, sign in, and review the consent requested for a financial assessment. |
+| **02 - Build your profile** | Add income, employment, monthly spending, savings, current obligations, and optional loan details. |
+| **03 - Understand your estimate** | Generate a readiness estimate with a clear category, repayment-risk indicator, positive factors, and improvement areas. |
+| **04 - Plan and revisit** | Try the EMI calculator, review assessment history, and download a PDF summary. |
+
+### Clear about the score
+
+The live assessment uses a documented, rules-based heuristic (`heuristic-v1.0`) so its factors can be explained. Traditional credit-bureau history is not required, and missing history is not treated as negative evidence. Optional Random Forest scripts are a separate experiment using synthetic data; they do not produce the live estimate.
 
 ## Architecture
 
@@ -105,14 +127,14 @@ cd ..\frontend
 npm.cmd run build
 ```
 
-## Prototype boundaries
+## Helpful to know
 
-- The estimate is not an official credit score and does not guarantee lending approval.
+- The estimate is not an official credit score, loan offer, or lending decision, and it does not guarantee approval.
 - Protected characteristics are not used for scoring; missing credit history does not reduce the estimate.
 - Real lending, identity verification, and regulatory compliance require a separately governed implementation.
 
 ---
 
 <p align="center">
-  Built as an academic fintech prototype. Use it to explore the idea, not to make lending decisions.
+  Clear financial insights to help you plan your next step.
 </p>

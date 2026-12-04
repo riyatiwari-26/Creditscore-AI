@@ -46,7 +46,13 @@ The default demo admin is:
 - Email: `amitkumar@gmail.com`
 - Password: `Admin@123`
 
-Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` before startup to change the demo admin credentials. Set `JWT_SECRET` and `DATABASE_URL` in the environment for non-demo use.
+These credentials are for local demos only. Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` before startup to change them. Set `JWT_SECRET` and `DATABASE_URL` in the environment for non-demo use. Never use the demo password on an internet-accessible deployment.
+
+## Deploy a demo on Render
+
+The root `render.yaml` configures the frontend, FastAPI backend, and PostgreSQL database for a free Render demo. Push the file to GitHub, then create a Blueprint in the Render Dashboard from this repository. During setup, enter a private admin email and a strong, unique admin password; Render generates the JWT secret.
+
+Free Render resources are for testing, not production: the free PostgreSQL database expires after 30 days, and files stored on the backend's local filesystem (including uploaded documents) can be lost when the service restarts, spins down, or redeploys. Use synthetic/test data only; do not upload real financial or identity documents. A production deployment needs persistent database and document storage, plus a security and privacy review.
 
 ## ML prototype
 

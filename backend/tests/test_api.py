@@ -1,8 +1,14 @@
 from fastapi.testclient import TestClient
 from uuid import uuid4
 from app.main import app
+from app.database import normalize_database_url
 
 client=TestClient(app)
+
+def test_normalize_database_url():
+    assert normalize_database_url("postgres://user:pass@host/db") == "postgresql+psycopg://user:pass@host/db"
+    assert normalize_database_url("postgresql://user:pass@host/db") == "postgresql+psycopg://user:pass@host/db"
+    assert normalize_database_url("sqlite:///./creditscore.db") == "sqlite:///./creditscore.db"
 
 def test_home_api_docs():
     r=client.get("/openapi.json")

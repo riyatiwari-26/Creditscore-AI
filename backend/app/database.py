@@ -3,7 +3,13 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 from sqlalchemy import text
 
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./creditscore.db")
+def normalize_database_url(url):
+    for scheme in ("postgres://", "postgresql://"):
+        if url.startswith(scheme):
+            return "postgresql+psycopg://" + url[len(scheme):]
+    return url
+
+DATABASE_URL = normalize_database_url(os.getenv("DATABASE_URL", "sqlite:///./creditscore.db"))
 connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
 engine = create_engine(DATABASE_URL, connect_args=connect_args)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)

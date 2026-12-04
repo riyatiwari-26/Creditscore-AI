@@ -1,34 +1,69 @@
-# CreditScore-AI
+<p align="center">
+  <img src="./docs/assets/creditscore-banner.svg" alt="CreditScore-AI - a clearer view of financial readiness" width="100%" />
+</p>
 
-CreditScore-AI is an advanced academic fintech prototype for estimating alternative financial readiness without relying on traditional CIBIL/credit-bureau history.
+<p align="center">
+  An educational fintech prototype for understanding financial readiness beyond traditional credit history.
+</p>
 
-> This is an educational estimate, not an official credit score or loan approval.
+<p align="center">
+  <img src="https://img.shields.io/badge/Status-Educational%20prototype-9a82ff?style=flat-square" alt="Educational prototype" />
+  <img src="https://img.shields.io/badge/Frontend-React%20%2B%20Vite-67b7ff?style=flat-square&logo=react&logoColor=white" alt="React and Vite" />
+  <img src="https://img.shields.io/badge/Backend-FastAPI-55d6a5?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Language-Hindi%20%2B%20English-b8a7ff?style=flat-square" alt="Hindi and English" />
+</p>
+
+<p align="center">
+  <a href="#overview">Overview</a> &bull;
+  <a href="#features">Features</a> &bull;
+  <a href="#architecture">Architecture</a> &bull;
+  <a href="#run-locally">Run locally</a> &bull;
+  <a href="#deployment">Deployment</a>
+</p>
+
+> **Important:** This is an educational estimate, not a CIBIL score, lending decision, or guarantee of loan approval. Do not use real financial or identity documents with the free demo deployment.
+
+## Overview
+
+CreditScore-AI turns a user's income, savings, expenses, and obligations into a transparent **0-1000 financial-readiness estimate**. It is designed to demonstrate how alternative indicators can be explained clearly, including for people with limited traditional credit history.
+
+The running assessment uses a documented heuristic (`heuristic-v1.0`). The optional Random Forest scripts are a separate experiment using synthetic data; they are not used to produce the runtime score.
 
 ## Features
 
-- React/Vite responsive frontend
-- Hindi and English interface with persistent language selection
-- Registration, login, JWT authentication and role-based admin access
-- Financial profile, consent, assessment history and PDF report
-- FastAPI REST backend with SQLAlchemy
-- SQLite default database (PostgreSQL-compatible via `DATABASE_URL`)
-- 0–1000 explainable prototype assessment
-- EMI calculator
-- Synthetic dataset and optional Random Forest training script
+| Financial insight | Product experience |
+| --- | --- |
+| Explainable readiness estimate with positive factors and improvement areas | Hindi and English interface |
+| Financial profile, consent, assessment history, and PDF report | Borrower dashboard and role-protected admin view |
+| EMI and indicative loan-readiness calculations | FastAPI REST API with JWT authentication |
+| Optional synthetic-data model experiment | SQLite for local use; PostgreSQL-compatible deployment |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U[Browser] --> F[React + Vite]
+    F -->|JSON API + JWT| A[FastAPI]
+    A --> S[Transparent scoring heuristic]
+    A --> D[SQLAlchemy]
+    D --> DB[(SQLite / PostgreSQL)]
+    F --> PDF[PDF report]
+```
+
+## Tech stack
+
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React, Vite, React Router, Recharts |
+| Backend | FastAPI, SQLAlchemy, Pydantic, JWT |
+| Data | SQLite locally; PostgreSQL-compatible via `DATABASE_URL` |
+| Reports and scoring | jsPDF, explainable heuristic, optional synthetic-data ML scripts |
 
 ## Run locally
 
-### Frontend
+### 1. Start the backend
 
-```powershell
-cd frontend
-npm.cmd install
-npm.cmd run dev
-```
-
-Open `http://localhost:5173`.
-
-### Backend
+In PowerShell:
 
 ```powershell
 cd backend
@@ -37,42 +72,47 @@ py -m venv .venv
 pip install -r requirements.txt
 $env:JWT_SECRET = [guid]::NewGuid().ToString()
 $env:ADMIN_EMAIL = "admin@example.com"
-$env:ADMIN_PASSWORD = "set-a-strong-local-password"
+$env:ADMIN_PASSWORD = "choose-a-strong-local-password"
 uvicorn app.main:app --reload
 ```
 
-Open API docs at `http://localhost:8000/docs`.
+The API and interactive docs are available at `http://localhost:8000` and `http://localhost:8000/docs`.
 
-Set a local admin email and password plus a random `JWT_SECRET` before starting the backend. The API refuses to start if any of these environment variables are missing. Use unique secrets for every hosted deployment.
+### 2. Start the frontend
 
-## Deploy a demo on Render
-
-The root `render.yaml` configures the frontend, FastAPI backend, and PostgreSQL database for a free Render demo. Push the file to GitHub, then create a Blueprint in the Render Dashboard from this repository. During setup, enter a private admin email and a strong, unique admin password; Render generates the JWT secret.
-
-Free Render resources are for testing, not production: the free PostgreSQL database expires after 30 days, and files stored on the backend's local filesystem (including uploaded documents) can be lost when the service restarts, spins down, or redeploys. Use synthetic/test data only; do not upload real financial or identity documents. A production deployment needs persistent database and document storage, plus a security and privacy review.
-
-## ML prototype
+Open a second terminal:
 
 ```powershell
-cd backend\ml
-py generate_synthetic_data.py
-py train_model.py
+cd frontend
+npm.cmd install
+npm.cmd run dev
 ```
 
-The current runtime assessment is a transparent documented heuristic (`heuristic-v1.0`) for dependable prototype behavior. The optional script demonstrates a Random Forest on synthetic data. Accuracy metrics are reported only after actual evaluation and must not be presented as real-world credit-bureau performance.
+Open `http://localhost:5173`. The backend requires `JWT_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD`; it will not start if they are missing.
+
+## Deployment
+
+[`render.yaml`](./render.yaml) defines a Render Blueprint for the frontend, API, and PostgreSQL database. Connect this repository in Render and provide a private admin email and a unique password in the Blueprint setup; the JWT secret is generated by Render.
+
+The free Render plan is for previews and testing, not production. Its PostgreSQL database expires after 30 days, and files on the free backend filesystem (including uploaded documents) can be lost when the service restarts, spins down, or redeploys. Use synthetic/test data only. A production deployment needs persistent database and document storage, plus a security and privacy review.
 
 ## Tests
 
 ```powershell
 cd backend
-pytest
+py -m pytest
 cd ..\frontend
 npm.cmd run build
 ```
 
 ## Prototype boundaries
 
-- The score is not a CIBIL score and does not guarantee lending approval.
-- No protected characteristics are used for scoring.
-- Missing credit history does not reduce the score.
-- Real lending, identity verification and regulatory compliance require a separately governed implementation.
+- The estimate is not an official credit score and does not guarantee lending approval.
+- Protected characteristics are not used for scoring; missing credit history does not reduce the estimate.
+- Real lending, identity verification, and regulatory compliance require a separately governed implementation.
+
+---
+
+<p align="center">
+  Built as an academic fintech prototype. Use it to explore the idea, not to make lending decisions.
+</p>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" fill="none">
+  <defs>
+    <linearGradient id="background" x1="30" y1="20" x2="1160" y2="370" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7FAFF"/>
+      <stop offset=".58" stop-color="#EEF4FC"/>
+      <stop offset="1" stop-color="#F3EEFF"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="76" y1="72" x2="124" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67B7FF"/>
+      <stop offset="1" stop-color="#B8A7FF"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="835" y1="100" x2="985" y2="255" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#55D6A5"/>
+      <stop offset="1" stop-color="#B8A7FF"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(250 190 -170 223 1040 94)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8066D4" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#8066D4" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="735" y="46" width="405" height="304" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" result="hardAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"/>
+      <feOffset dy="16"/>
+      <feGaussianBlur stdDeviation="16"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 0"/>
+      <feBlend in2="BackgroundImageFix" result="effect1_dropShadow"/>
+      <feBlend in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="380" rx="28" fill="url(#background)"/>
+  <rect width="1200" height="380" rx="28" fill="url(#glow)"/>
+  <path d="M0 300H1200M0 340H1200M0 260H1200M70 0V380M110 0V380M1150 0V380" stroke="#526581" stroke-opacity=".08"/>
+  <circle cx="1095" cy="65" r="150" stroke="#8066D4" stroke-opacity=".14"/>
+  <circle cx="1095" cy="65" r="112" stroke="#3185C9" stroke-opacity=".16"/>
+
+  <rect x="76" y="62" width="54" height="54" rx="16" fill="url(#accent)"/>
+  <path d="M107 77a13 13 0 1 0 0 24" stroke="#26344B" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="111" cy="88" r="3" fill="#26344B"/>
+
+  <text x="76" y="160" fill="#624D9D" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2.2">FINANCIAL INCLUSION  /  ACADEMIC PROTOTYPE</text>
+  <text x="72" y="222" fill="#26344B" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="750" letter-spacing="-2">CreditScore<tspan fill="#287FBF">-AI</tspan></text>
+  <text x="76" y="262" fill="#3E4B61" font-family="Segoe UI, Arial, sans-serif" font-size="21">A clearer view of financial readiness.</text>
+  <text x="76" y="294" fill="#617087" font-family="Segoe UI, Arial, sans-serif" font-size="14">Alternative indicators. Transparent estimates. Practical guidance.</text>
+
+  <rect x="76" y="320" width="120" height="28" rx="14" fill="#F0ECFF" stroke="#D8CEF8"/>
+  <text x="94" y="338" fill="#5B4496" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">REACT + VITE</text>
+  <rect x="206" y="320" width="112" height="28" rx="14" fill="#E9F7F3" stroke="#C5E8DC"/>
+  <text x="224" y="338" fill="#297A62" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">FASTAPI</text>
+
+  <g filter="url(#shadow)">
+    <rect x="772" y="70" width="330" height="238" rx="22" fill="#FFFFFF" fill-opacity=".97" stroke="#DDE4EF"/>
+    <text x="798" y="101" fill="#64728A" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.5">READINESS OVERVIEW</text>
+    <rect x="1008" y="84" width="68" height="22" rx="11" fill="#F0ECFF"/>
+    <text x="1022" y="99" fill="#624D9D" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700">ILLUSTRATIVE</text>
+
+    <circle cx="885" cy="192" r="58" stroke="#E4EAF2" stroke-width="12"/>
+    <path d="M885 134a58 58 0 1 1-51.3 85" stroke="url(#ring)" stroke-width="12" stroke-linecap="round"/>
+    <text x="885" y="188" text-anchor="middle" fill="#26344B" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">0-1000</text>
+    <text x="885" y="207" text-anchor="middle" fill="#64728A" font-family="Segoe UI, Arial, sans-serif" font-size="9">readiness scale</text>
+
+    <text x="965" y="146" fill="#64728A" font-family="Segoe UI, Arial, sans-serif" font-size="10">INCOME STABILITY</text>
+    <rect x="965" y="156" width="112" height="6" rx="3" fill="#E4EAF2"/>
+    <rect x="965" y="156" width="78" height="6" rx="3" fill="#55D6A5"/>
+    <text x="965" y="187" fill="#64728A" font-family="Segoe UI, Arial, sans-serif" font-size="10">SAVINGS HABIT</text>
+    <rect x="965" y="197" width="112" height="6" rx="3" fill="#E4EAF2"/>
+    <rect x="965" y="197" width="62" height="6" rx="3" fill="#67B7FF"/>
+    <text x="965" y="228" fill="#64728A" font-family="Segoe UI, Arial, sans-serif" font-size="10">OBLIGATIONS</text>
+    <rect x="965" y="238" width="112" height="6" rx="3" fill="#E4EAF2"/>
+    <rect x="965" y="238" width="90" height="6" rx="3" fill="#B8A7FF"/>
+    <path d="M799 269H1075" stroke="#E4EAF2"/>
+    <circle cx="805" cy="287" r="4" fill="#55D6A5"/>
+    <text x="816" y="291" fill="#64728A" font-family="Segoe UI, Arial, sans-serif" font-size="10">Explainable prototype assessment</text>
+  </g>
+</svg>

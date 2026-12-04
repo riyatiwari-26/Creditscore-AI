@@ -12,14 +12,18 @@ from .models import User, BorrowerProfile, ConsentRecord, CreditAssessment, Audi
 from .schemas import RegisterRequest, LoginRequest, ProfileRequest, ConsentRequest, EmiRequest
 from .scoring import assess
 
-Base.metadata.create_all(bind=engine)
-ensure_schema_migrations()
-SECRET = os.getenv("JWT_SECRET", "development-only-change-this-secret")
-ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "amitkumar@gmail.com").strip().lower()
+SECRET = os.getenv("JWT_SECRET", "").strip()
+ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "").strip().lower()
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "")
+if not SECRET or not ADMIN_EMAIL or not ADMIN_PASSWORD.strip():
+    raise RuntimeError("JWT_SECRET, ADMIN_EMAIL, and ADMIN_PASSWORD environment variables are required")
 LEGACY_ADMIN_EMAIL = "admin@creditscore.ai"
 ALGORITHM = "HS256"
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 security = HTTPBearer()
+
+Base.metadata.create_all(bind=engine)
+ensure_schema_migrations()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -37,7 +41,7 @@ async def lifespan(app: FastAPI):
                 legacy_admin.email = ADMIN_EMAIL
             else:
                 db.add(User(full_name="Platform Admin", email=ADMIN_EMAIL, mobile="0000000000",
-                            password_hash=pwd_context.hash(os.getenv("ADMIN_PASSWORD", "Admin@123")), role="admin"))
+                            password_hash=pwd_context.hash(ADMIN_PASSWORD), role="admin"))
             db.commit()
     finally:
         db.close()

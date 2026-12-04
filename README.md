@@ -14,7 +14,6 @@ CreditScore-AI is an advanced academic fintech prototype for estimating alternat
 - SQLite default database (PostgreSQL-compatible via `DATABASE_URL`)
 - 0–1000 explainable prototype assessment
 - EMI calculator
-- Browser speech recognition and speech synthesis assistant
 - Synthetic dataset and optional Random Forest training script
 
 ## Run locally
@@ -36,17 +35,15 @@ cd backend
 py -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+$env:JWT_SECRET = [guid]::NewGuid().ToString()
+$env:ADMIN_EMAIL = "admin@example.com"
+$env:ADMIN_PASSWORD = "set-a-strong-local-password"
 uvicorn app.main:app --reload
 ```
 
 Open API docs at `http://localhost:8000/docs`.
 
-The default demo admin is:
-
-- Email: `amitkumar@gmail.com`
-- Password: `Admin@123`
-
-These credentials are for local demos only. Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` before startup to change them. Set `JWT_SECRET` and `DATABASE_URL` in the environment for non-demo use. Never use the demo password on an internet-accessible deployment.
+Set a local admin email and password plus a random `JWT_SECRET` before starting the backend. The API refuses to start if any of these environment variables are missing. Use unique secrets for every hosted deployment.
 
 ## Deploy a demo on Render
 
@@ -78,5 +75,4 @@ npm.cmd run build
 - The score is not a CIBIL score and does not guarantee lending approval.
 - No protected characteristics are used for scoring.
 - Missing credit history does not reduce the score.
-- Voice features use browser APIs; no external AI key or service is required.
 - Real lending, identity verification and regulatory compliance require a separately governed implementation.

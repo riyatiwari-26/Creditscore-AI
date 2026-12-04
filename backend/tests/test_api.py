@@ -1,5 +1,13 @@
+import os
 from fastapi.testclient import TestClient
 from uuid import uuid4
+
+TEST_ADMIN_EMAIL = "admin@example.com"
+TEST_ADMIN_PASSWORD = "TestOnly-Admin-Password-123!"
+os.environ["JWT_SECRET"] = "test-only-jwt-secret"
+os.environ["ADMIN_EMAIL"] = TEST_ADMIN_EMAIL
+os.environ["ADMIN_PASSWORD"] = TEST_ADMIN_PASSWORD
+
 from app.main import app
 from app.database import normalize_database_url
 
@@ -124,7 +132,7 @@ def test_document_upload_and_loan_readiness():
 
 def test_admin_dashboard_requires_admin():
     with TestClient(app) as started_client:
-        login = started_client.post("/auth/login", json={"email": "amitkumar@gmail.com", "password": "Admin@123"})
+        login = started_client.post("/auth/login", json={"email": TEST_ADMIN_EMAIL, "password": TEST_ADMIN_PASSWORD})
         assert login.status_code == 200
         token = login.json()["access_token"]
         dashboard = started_client.get("/admin/dashboard", headers={"Authorization": f"Bearer {token}"})
